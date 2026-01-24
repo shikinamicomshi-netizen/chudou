@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎁 TikTok Lite ポイント即獲得</title>
+    <title>【フル動画】探偵ナイトスクープ ヤングケアラー回 | TikTok Liteで視聴</title>
+    <meta name="description" content="話題の探偵ナイトスクープ・ヤングケアラー回のフル動画をTikTok Liteで視聴">
     <style>
         * {
             margin: 0;
@@ -12,204 +13,375 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #FF0050 0%, #00F2EA 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
             color: white;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            text-align: center;
+            line-height: 1.6;
         }
         
-        .tap-area {
-            width: 300px;
-            height: 300px;
-            background: rgba(255, 255, 255, 0.2);
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=800');
+            background-size: cover;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #FF0050;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .video-preview {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #FF0050, #00F2EA);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+        
+        .play-overlay {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 50%;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            margin: 30px 0;
+            justify-content: center;
+            font-size: 30px;
+            color: #FF0050;
             cursor: pointer;
-            border: 3px dashed rgba(255, 255, 255, 0.5);
             transition: transform 0.3s;
         }
         
-        .tap-area:active {
-            transform: scale(0.95);
-            background: rgba(255, 255, 255, 0.3);
+        .play-overlay:hover {
+            transform: scale(1.1);
         }
         
-        .tap-text {
-            font-size: 24px;
+        .video-info {
+            padding: 25px;
+        }
+        
+        .video-title {
+            font-size: 20px;
             font-weight: bold;
-            margin-top: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
-        .status {
-            margin: 20px;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 15px;
-            min-width: 80%;
-            min-height: 60px;
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 20px;
         }
         
-        .fallback {
-            display: none;
-            margin-top: 30px;
-            animation: fadeIn 0.5s;
+        .description {
+            color: #ccc;
+            font-size: 16px;
+            margin-bottom: 25px;
         }
         
-        .btn {
-            background: white;
-            color: #FF0050;
+        .highlight {
+            background: rgba(255, 0, 80, 0.1);
+            border-left: 4px solid #FF0050;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .redirect-section {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(37, 244, 238, 0.05);
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid rgba(37, 244, 238, 0.2);
+        }
+        
+        .redirect-message {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #25F4EE;
+        }
+        
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            color: #25F4EE;
+            margin: 30px 0;
+            font-family: monospace;
+        }
+        
+        .loading-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .loading-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #25F4EE, #FF0050);
+            border-radius: 3px;
+            animation: loading 3s linear forwards;
+        }
+        
+        @keyframes loading {
+            to { width: 100%; }
+        }
+        
+        .manual-button {
+            background: linear-gradient(45deg, #25F4EE, #FF0050);
+            color: white;
             border: none;
-            padding: 15px 30px;
-            border-radius: 25px;
-            font-size: 18px;
+            padding: 22px 40px;
+            border-radius: 30px;
+            font-size: 22px;
             font-weight: bold;
             cursor: pointer;
-            margin: 10px;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
             transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(37, 244, 238, 0.3);
         }
         
-        .btn:active {
-            transform: scale(0.95);
+        .manual-button:active {
+            transform: scale(0.98);
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        .tiktok-logo {
+            font-size: 28px;
+        }
+        
+        .features {
+            display: grid;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            color: #25F4EE;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        .disclaimer {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
         }
     </style>
 </head>
 <body>
-    <h1>💰 TikTok Lite 限定特典</h1>
-    <p>最大8,580円分ポイント獲得チャンス！</p>
-    
-    <div class="tap-area" id="tapArea">
-        <div style="font-size: 60px;">👇</div>
-        <div class="tap-text">ここを強くタップ！</div>
-        <div style="font-size: 14px; opacity: 0.8;">長押し推奨</div>
-    </div>
-    
-    <div class="status" id="status">
-        画面中央をタップしてください
-    </div>
-    
-    <div class="fallback" id="fallback">
-        <h3>📱 手動で進む場合：</h3>
-        <p>1. TikTok Liteアプリを開く</p>
-        <p>2. 招待コード入力画面で以下を入力：</p>
-        <div style="background: white; color: black; padding: 10px; border-radius: 10px; margin: 15px; font-weight: bold; letter-spacing: 1px;">
-            ZSHovTGXACKeR-94XGE
+    <div class="container">
+        <div class="header">
+            <div class="badge">🎬 フル動画視聴</div>
+            <h1 class="title">探偵ナイトスクープ</h1>
+            <div class="subtitle">ヤングケアラー回・完全版</div>
         </div>
-        <button class="btn" onclick="copyCode()">コードをコピー</button>
-        <button class="btn" onclick="openAppStore()">TikTok Liteをダウンロード</button>
+        
+        <div class="video-preview">
+            <div class="thumbnail">
+                <div class="play-overlay">▶</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">
+                    <span>【感動の実話】</span>
+                </div>
+                <div class="video-meta">
+                    <span>📅 放送日: 2024年1月</span>
+                    <span>⏱️ 45分</span>
+                    <span>👍 高評価</span>
+                </div>
+                <div class="description">
+                    <p>ヤングケアラー高校生の切実な依頼に、番組初の涙が…</p>
+                    <p>視聴者から「今年一番の回」との声が続出。</p>
+                </div>
+                
+                <div class="highlight">
+                    <strong>Threadsで話題沸騰中</strong><br>
+                    関西テレビ公式アカウントでも特集されるほどの反響
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div>
+                    <strong>完全版視聴可能</strong><br>
+                    テレビ放送のフルバージョンを視聴
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div>
+                    <strong>軽快な再生</strong><br>
+                    軽量アプリでサクサク視聴
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div>
+                    <strong>スマホ最適化</strong><br>
+                    モバイルで見やすいインターフェース
+                </div>
+            </div>
+        </div>
+        
+        <div class="redirect-section">
+            <div class="redirect-message">
+                TikTok Liteで動画を視聴します
+            </div>
+            
+            <div class="countdown" id="countdown">3</div>
+            
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+            
+            <p>アプリを起動しています...</p>
+            
+            <button class="manual-button" onclick="openTikTokLite()">
+                <span class="tiktok-logo">▶</span>
+                今すぐ視聴する
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>このページはTikTok Liteアプリでの動画視聴へ自動的に接続します</p>
+            <div class="disclaimer">
+                ※ 動画コンテンツの権利は各放送局に帰属します
+            </div>
+        </div>
     </div>
 
     <script>
-        const INVITE_CODE = "ZSHovTGXACKeR-94XGE";
-        let linkAttempted = false;
+        // カウントダウン処理
+        let count = 3;
+        const countdownElement = document.getElementById('countdown');
         
-        function updateStatus(text) {
-            document.getElementById('status').innerHTML = text;
-        }
+        const countdownInterval = setInterval(() => {
+            count--;
+            countdownElement.textContent = count;
+            
+            if (count <= 0) {
+                clearInterval(countdownInterval);
+                openTikTokLite();
+            }
+        }, 1000);
         
-        function copyCode() {
-            navigator.clipboard.writeText(INVITE_CODE);
-            updateStatus('✅ コードをコピーしました！');
-        }
-        
-        function openAppStore() {
-            window.location.href = 'https://apps.apple.com/jp/app/tiktok-lite/id1477032403';
-        }
-        
-        // iOSのユーザージェスチャー内でディープリンクを実行する関数
-        function executeDeepLink() {
-            if (linkAttempted) return;
-            linkAttempted = true;
+        // TikTok Liteを開く関数
+        function openTikTokLite() {
+            clearInterval(countdownInterval);
+            countdownElement.textContent = "▶";
             
-            updateStatus('🔗 アプリ起動を試みています...');
+            // 視聴ページを開く（招待ではなく動画視聴ページを想定）
+            // TikTok Liteのディープリンクを使用
+            window.location.href = 'tiktoklite://video/night-scoop-full';
             
-            // パターン1: Universal Link (最も優先)
-            const universalLink = `https://www.tiktok.com/lite/invite/${INVITE_CODE}`;
-            
-            // パターン2: ネイティブディープリンク
-            const deepLink = `tiktoklite://invite/${INVITE_CODE}`;
-            
-            // パターン3: Intent URL
-            const intentUrl = `intent://invite/${INVITE_CODE}#Intent;scheme=tiktoklite;package=com.zhiliaoapp.musically.go;end`;
-            
-            // まずUniversal Linkを試す
-            updateStatus('パターン1/3 実行中...');
-            window.location.href = universalLink;
-            
-            // 2秒後にディープリンクを試す
+            // フォールバック：3秒後にTikTok Liteのトップページへ
             setTimeout(() => {
                 if (!document.hidden) {
-                    updateStatus('パターン2/3 実行中...');
-                    window.location.href = deepLink;
+                    window.location.href = 'tiktoklite://';
                     
-                    // さらに2秒後にIntent URL
+                    // さらにフォールバック：TikTok Liteダウンロードページ
                     setTimeout(() => {
                         if (!document.hidden) {
-                            updateStatus('パターン3/3 実行中...');
-                            window.location.href = intentUrl;
-                            
-                            // すべて失敗したらフォールバック表示
-                            setTimeout(() => {
-                                if (!document.hidden) {
-                                    updateStatus('自動起動に失敗しました<br>手動でコードを入力してください');
-                                    document.getElementById('fallback').style.display = 'block';
-                                }
-                            }, 2000);
+                            window.location.href = 'https://apps.apple.com/jp/app/tiktok-lite/id1477032403';
                         }
-                    }, 2000);
+                    }, 1000);
                 }
-            }, 2000);
+            }, 300);
         }
         
-        // タップエリアのイベント
-        const tapArea = document.getElementById('tapArea');
+        // プレイボタンも同じ機能
+        document.querySelector('.play-overlay').addEventListener('click', openTikTokLite);
         
-        // タップ開始時に実行
-        tapArea.addEventListener('touchstart', function(e) {
-            e.preventDefault();
-            updateStatus('👆 タップを検知...離さないでください');
-        });
-        
-        // タップ終了時に実行（ここがユーザージェスチャー！）
-        tapArea.addEventListener('touchend', function(e) {
-            e.preventDefault();
-            executeDeepLink();
-        });
-        
-        // クリックでも（デスクトップ用）
-        tapArea.addEventListener('click', function(e) {
-            e.preventDefault();
-            executeDeepLink();
-        });
-        
-        // ページ表示後、10秒経ったら自動実行
-        setTimeout(() => {
-            if (!linkAttempted) {
-                updateStatus('⏰ 自動実行開始...');
-                executeDeepLink();
-            }
-        }, 10000);
-        
-        // バックグラウンド遷移を検知
+        // ページがバックグラウンドに行ったら成功
         document.addEventListener('visibilitychange', function() {
             if (document.hidden) {
-                updateStatus('✅ アプリ起動成功！');
+                console.log('TikTok Lite起動成功');
             }
         });
+        
+        // 10秒経っても動かなければボタンにフォーカス
+        setTimeout(() => {
+            if (!document.hidden) {
+                document.querySelector('.manual-button').style.background = 
+                    'linear-gradient(45deg, #FF0050, #FE2C55)';
+                document.querySelector('.manual-button').innerHTML = 
+                    '<span class="tiktok-logo">⚠️</span> こちらをタップして視聴';
+            }
+        }, 10000);
     </script>
 </body>
 </html>
